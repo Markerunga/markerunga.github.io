@@ -116,7 +116,7 @@ input[type=range]::-moz-range-thumb{width:20px;height:20px;border-radius:50%;bac
         <a href="https://play.google.com/store/apps/details?id=com.markerunga.skypane" target="_blank" rel="noopener" class="btn bg-navy text-white"><svg class="ic"><use href="#i-dl"/></svg>Get it on Google Play</a>
         <a href="#features" class="btn bg-white">See what it does</a>
       </div>
-      <p class="mt-6 font-medium">$1.19 once, for Android. No ads, no account, no subscription.</p>
+      <p id="saleHero" class="mt-6 font-medium">$1.19 once, for Android. No ads, no account, no subscription.</p>
     </div>
 
     <div class="phone sm:row-span-2" id="phone" role="group" aria-label="Working preview of the Skypane app">
@@ -201,9 +201,9 @@ input[type=range]::-moz-range-thumb{width:20px;height:20px;border-radius:50%;bac
 
 <section id="pricing" class="px-5 py-20 sm:px-8">
   <div class="mx-auto grid max-w-[1200px] items-center gap-10 md:grid-cols-2">
-    <div><h2 class="text-[clamp(2rem,4.4vw,3.2rem)] font-extrabold leading-[1.06] tracking-tight">Pay once, fly with it for good</h2><p class="mt-4 max-w-[34rem] text-lg">One small price on Google Play and everything on this page is yours. There’s no subscription, no premium tier and no in-app purchase.</p><p class="mt-4 max-w-[34rem] text-lg">If Skypane made a flight better, you can <a class="font-semibold text-route underline underline-offset-4" href="https://ko-fi.com/skypane" target="_blank" rel="noopener">leave a tip on Ko-fi</a>. It’s optional and unlocks nothing.</p></div>
+    <div><h2 id="saleHead" class="text-[clamp(2rem,4.4vw,3.2rem)] font-extrabold leading-[1.06] tracking-tight">Pay once, fly with it for good</h2><p id="saleText" class="mt-4 max-w-[34rem] text-lg">One small price on Google Play and everything on this page is yours. There’s no subscription, no premium tier and no in-app purchase.</p><p class="mt-4 max-w-[34rem] text-lg">If Skypane made a flight better, you can <a class="font-semibold text-route underline underline-offset-4" href="https://ko-fi.com/skypane" target="_blank" rel="noopener">leave a tip on Ko-fi</a>. It’s optional and unlocks nothing.</p></div>
     <div class="rounded-[32px] bg-navy p-8 text-white sm:p-10">
-      <p class="text-7xl font-extrabold tracking-tight">$1.19</p><p class="mt-1 text-lg text-[#d5e3f4]">One-time purchase in the US. Google Play shows the price for your country.</p>
+      <p id="salePrice" class="text-7xl font-extrabold tracking-tight">$1.19</p><p id="saleNote" class="mt-1 text-lg text-[#d5e3f4]">One-time purchase in the US. Google Play shows the price for your country.</p>
       <ul class="mt-6 grid gap-3 text-lg"><li class="flex gap-3"><svg class="ic text-sky"><use href="#i-check"/></svg>Offline world map and AR view</li><li class="flex gap-3"><svg class="ic text-sky"><use href="#i-check"/></svg>Trip history, GPX and postcards</li><li class="flex gap-3"><svg class="ic text-sky"><use href="#i-check"/></svg>Lock-screen stats and home-screen widget</li><li class="flex gap-3"><svg class="ic text-sky"><use href="#i-check"/></svg>No ads, no account, no subscription</li></ul>
       <a href="https://play.google.com/store/apps/details?id=com.markerunga.skypane" target="_blank" rel="noopener" class="btn mt-8 w-full bg-white text-navy"><svg class="ic"><use href="#i-dl"/></svg>Get it on Google Play</a><p class="mt-4 text-center text-[#d5e3f4]">For Android 8 and newer</p>
     </div>
@@ -574,6 +574,16 @@ button{min-height:44px;}
   </div>
 </footer>
 
+<script>
+/* New Year offer: shown only on January 1-14, 2027 by the visitor's own date, then the normal price is back by itself. */
+(function(){var n=new Date();if(n<new Date(2027,0,1)||n>=new Date(2027,0,15))return;
+function t(i,h){var e=document.getElementById(i);if(e)e.innerHTML=h}
+t('saleHero','<b>Free until January 14</b> (normally $1.19), for Android. No ads, no account, no subscription.');
+t('saleHead','Free until January 14');
+t('saleText','A New Year offer on Google Play: install Skypane by January 14 and everything on this page is yours. After that it’s one small price again. There’s no subscription, no premium tier and no in-app purchase.');
+t('salePrice','Free <s class="text-4xl font-bold text-[#d5e3f4]">$1.19</s>');
+t('saleNote','January 1 to 14, 2027. After that, a one-time purchase. Google Play shows the current price for your country.')})();
+</script>
 <script>
 {
 const $=i=>document.getElementById(i),R=Math.PI/180;
